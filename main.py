@@ -11,14 +11,10 @@ import os
 ENTRY = "Name: One-Minute Heist\nHook: Rob a tiny bank in exactly 60 seconds, where every guard, laser and vault is rebuilt overnight from your last escape.\nCore loop: In the first 30 seconds you case the floor, tag two cameras, grab one bag, then choose: slip out quiet or trip the alarm for double loot at double speed.\nWhy replay: Each run reshuffles the vault, and your cleanest escape route becomes tomorrow's new security - the bank literally learns from you, so a route never works twice."
 
 
-def write_entry(text, out_dir="/output"):
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
-
-
 def main():
-    write_entry(ENTRY)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
     print(f"wrote entry.txt ({len(ENTRY)} chars)")
 
 
